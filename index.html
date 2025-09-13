@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Feliz Aniversário, Amandinha</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+            overflow-x: hidden;
+            color: #fff;
+            text-align: center;
+        }
+        h1 {
+            margin-top: 50px;
+            font-size: 3em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .text-container {
+            width: 80%;
+            margin: 50px auto;
+            font-size: 1.5em;
+            line-height: 1.6;
+            animation: scrollText 25s linear forwards;
+        }
+        @keyframes scrollText {
+            from { transform: translateY(100%); }
+            to { transform: translateY(-200%); }
+        }
+        .photos {
+            margin: 30px auto;
+            width: 90%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+        .photos img {
+            width: 250px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .heart {
+            position: fixed;
+            top: -10px;
+            font-size: 12px;
+            color: red;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Feliz Aniversário, Amandinha ❤️</h1>
+
+    <div class="photos">
+        <img src="foto1.jpg">
+        <img src="foto2.jpg">
+        <img src="foto3.jpg">
+        <img src="foto4.jpg">
+        <img src="foto5.jpg">
+        <img src="foto6.jpg">
+    </div>
+
+    <div class="text-container">
+        <p>Hoje é o teu dia, e eu queria que você soubesse o quanto é especial pra mim.</p>
+        <p>Mesmo à distância, você ilumina meus dias, me traz sorrisos e faz meu coração bater mais forte.</p>
+        <p>Você é a minha razão de acreditar que o amor verdadeiro não precisa de presença física pra ser real, basta sentir.</p>
+        <p>Amandinha, cada detalhe seu é único e perfeito, e eu sou grato por ter você na minha vida.</p>
+        <p>Parabéns, meu amor! Que sua vida seja cheia de felicidade, sonhos realizados e muitos momentos lindos — e que eu possa estar ao seu lado em todos eles, de perto ou de longe.</p>
+        <p>Eu te amo. ❤️</p>
+    </div>
+
+    <audio autoplay loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 8000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
